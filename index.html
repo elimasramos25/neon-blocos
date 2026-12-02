@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050712" />
+  <meta name="description" content="NEON BLOCOS — jogo gratuito de blocos neon." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <title>NEON BLOCOS</title>
+</head>
+<body>
+  <div id="app">
+    <header class="top"><div class="brand">NEON <b>BLOCOS</b></div><button id="pauseBtn" class="small">Ⅱ</button></header>
+    <main>
+      <section id="identity" class="panel identity">
+        <img class="splash" src="./assets/splash.png" alt="Apresentação ESRM" />
+        <div class="free">JOGO 100% GRÁTIS · SEM ANÚNCIOS</div>
+        <p>Ajude o desenvolvedor, se desejar. Contribuição voluntária.</p>
+        <div class="pixline"><code id="pixKey">05186138525</code><button id="copyPix">COPIAR PIX</button></div>
+        <small id="copyStatus" aria-live="polite">Toque no número ou no botão para copiar.</small>
+        <button id="startBtn" class="primary">COMEÇAR A JOGAR</button>
+      </section>
+
+      <section id="profile" class="panel hidden">
+        <h2>IDENTIFIQUE-SE NO RANKING</h2>
+        <p>Sem cadastro, senha ou e-mail. Escolha um nome e informe sua cidade.</p>
+        <label>Nome ou apelido<input id="playerName" maxlength="20" autocomplete="nickname" placeholder="Seu nome" /></label>
+        <label>Cidade<input id="playerCity" maxlength="35" autocomplete="address-level2" placeholder="Sua cidade" /></label>
+        <button id="saveProfile" class="primary">CONTINUAR</button>
+      </section>
+
+      <section id="game" class="hidden">
+        <div class="stats">
+          <div><small>PONTOS</small><strong id="score">0</strong></div>
+          <div><small>RECORDE</small><strong id="best">0</strong></div>
+          <div><small>NÍVEL</small><strong id="level">1</strong></div>
+          <div><small>LINHAS</small><strong id="lines">0</strong></div>
+        </div>
+        <div class="board-wrap"><canvas id="board" aria-label="Tabuleiro do jogo NEON BLOCOS"></canvas></div>
+        <div class="below"><span>PRÓXIMA PEÇA</span><canvas id="next" width="112" height="84"></canvas><span id="hint">Toque: girar · Arraste: mover · Arraste para baixo: queda</span></div>
+        <div class="actions"><button id="restartBtn">REINICIAR</button><button id="rankingBtn">RANKING</button></div>
+      </section>
+
+      <section id="ranking" class="panel hidden">
+        <h2>RANKING GLOBAL</h2><p>Os melhores jogadores de NEON BLOCOS.</p>
+        <ol id="rankingList"><li>Configure o Supabase para ativar o ranking online.</li></ol>
+        <button id="backBtn" class="primary">VOLTAR</button>
+      </section>
+      <div id="message" class="message hidden"></div>
+    </main>
+    <footer>ESRM · JOGOS E APPS · GRATUITO E SEM ANÚNCIOS</footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
